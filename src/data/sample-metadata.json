@@ -1,0 +1,76 @@
+{
+  "title": "Human Heart - Cross Section",
+  "description": "Explore the chambers and valves of a human heart with interactive educational hotspots.",
+  "objective": "Understand the structure and function of the human heart's chambers, valves, and major blood vessels.",
+  "ModelURL": "https://modelviewer.dev/shared-assets/models/Astronaut.glb",
+  "annotations": [
+    {
+      "id": "a1",
+      "label": "1",
+      "title": "Left Ventricle",
+      "description": "The left ventricle pumps oxygen-rich blood to the body through the aorta.",
+      "explanation": "The left ventricle pumps oxygen-rich blood to the body through the aorta.",
+      "position": [0.4, 0.6, 0.2],
+      "aiTrigger": true
+    },
+    {
+      "id": "a2",
+      "label": "2",
+      "title": "Right Atrium",
+      "description": "Receives deoxygenated blood from the body and sends it to the right ventricle.",
+      "explanation": "Receives deoxygenated blood from the body and sends it to the right ventricle.",
+      "position": [-0.3, 0.5, 0.3]
+    },
+    {
+      "id": "a3",
+      "label": "3",
+      "title": "Aorta",
+      "description": "The main artery delivering oxygenated blood from the heart to the body.",
+      "explanation": "The main artery delivering oxygenated blood from the heart to the body.",
+      "position": [0.1, 1.1, -0.1]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What is the primary function of the left ventricle?",
+      "options": [
+        "Pump deoxygenated blood to the lungs",
+        "Pump oxygenated blood to the body",
+        "Receive blood from the lungs",
+        "Mix oxygenated and deoxygenated blood"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "q2",
+      "question": "Which chamber receives deoxygenated blood from the body?",
+      "options": [
+        "Left Atrium",
+        "Right Ventricle",
+        "Right Atrium",
+        "Left Ventricle"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "q3",
+      "question": "What is the main artery that carries blood from the heart?",
+      "options": [
+        "Pulmonary Artery",
+        "Vena Cava",
+        "Aorta",
+        "Pulmonary Vein"
+      ],
+      "correct": 2
+    }
+  ],
+  "tags": ["biology", "anatomy"],
+  "difficulty": "medium",
+  "subjectHierarchy": {
+    "subject": "Biology",
+    "chapter": "Circulatory System",
+    "topic": "Heart Anatomy",
+    "subtopic": "Chambers and Vessels"
+  }
+}

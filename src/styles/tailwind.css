@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  @apply bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950;
+}
+
+/* Glass Panel Variants */
+.glass-panel {
+  background: rgba(12, 18, 35, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  background: rgba(12, 18, 35, 0.75);
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-sm {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+}
+
+.glass-panel-lg {
+  background: rgba(8, 12, 28, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(25px);
+}
+
+/* Floating Button Styles */
+.floating-button {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(59, 130, 246, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: rgb(206, 238, 255);
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-button:hover {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(59, 130, 246, 0.15));
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.floating-button:active {
+  transform: translateY(0);
+}
+
+.floating-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.floating-button:hover::before {
+  left: 100%;
+}
+
+/* Background Atmosphere */
+.bg-atmosphere {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.12), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.08), transparent 50%),
+    radial-gradient(circle at 40% 0%, rgba(99, 102, 241, 0.08), transparent 50%);
+}
+
+/* Input Field Styles */
+.input-field {
+  @apply bg-white/5 border border-white/15 rounded-lg px-3 py-2.5 text-sm text-white 
+    placeholder-white/40 focus:outline-none focus:border-cyan-400/60 focus:ring-2 
+    focus:ring-cyan-400/20 transition-all duration-200;
+}
+
+.input-field:invalid {
+  @apply border-red-400/50 focus:border-red-400/60 focus:ring-red-400/20;
+}
+
+/* Badge Styles */
+.badge {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold 
+    bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 backdrop-blur-sm;
+}
+
+.badge-success {
+  @apply bg-green-500/15 text-green-300 border-green-400/30;
+}
+
+.badge-warning {
+  @apply bg-yellow-500/15 text-yellow-300 border-yellow-400/30;
+}
+
+.badge-error {
+  @apply bg-red-500/15 text-red-300 border-red-400/30;
+}
+
+/* Tab Navigation */
+.tab-button {
+  @apply flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 
+    text-white/60 hover:text-white/80;
+}
+
+.tab-button.active {
+  @apply bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 shadow-lg shadow-cyan-500/10;
+}
+
+/* Panel Header */
+.panel-header {
+  @apply flex items-center justify-between border-b border-white/10 pb-3 mb-4;
+}
+
+.panel-title {
+  @apply font-display text-sm font-semibold text-white flex items-center gap-2;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-white/5 rounded-lg p-3.5 border border-white/10 transition-all duration-200 
+    hover:bg-white/8 hover:border-white/15;
+}
+
+.card:hover {
+  @apply shadow-lg shadow-cyan-500/5;
+}
+
+/* Smooth Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Focus Ring Utilities */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-950 
+    focus:ring-cyan-400/50 transition-all duration-200;
+}
+
+/* Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #22d3ee, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Divider */
+.divider {
+  @apply border-t border-white/10;
+}
